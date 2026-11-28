@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>S. Manoj Chauhan | Full Stack Developer & AI/ML Engineer</title>
+    <meta name="description" content="Portfolio of S. Manoj Chauhan, a full stack developer and AI/ML engineer (B.Tech AIML, NIT Kurukshetra). Explore RAG chatbots, deep learning models and full-stack web apps." />
+    <meta name="author" content="Sabavat Manoj Chauhan" />
+    <meta name="theme-color" content="#161513" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="S. Manoj Chauhan | Full Stack Developer & AI/ML Engineer" />
+    <meta property="og:description" content="Full-stack web apps and AI systems: RAG chatbots, deep learning models and React platforms." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* while the intro runs: lock scroll and paint the same dark backdrop immediately */
+      html.is-loading { overflow: hidden; }
+      html.is-loading body { background: #07040f !important; }
+    </style>
+    <!-- Apply the saved theme before first paint to avoid a flash -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      try {
+        var seen = sessionStorage.getItem("introSeen");
+        var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!seen && !location.hash && !reduced) document.documentElement.classList.add("is-loading");
+      } catch (e) {
+        if (!location.hash) document.documentElement.classList.add("is-loading");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript enabled to run.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

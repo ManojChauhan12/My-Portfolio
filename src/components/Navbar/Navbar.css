@@ -1,0 +1,65 @@
+.nav { transition: top 0.35s ease; position: fixed; inset: 0 0 auto 0; height: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); z-index: 50; }
+/* Smart header: slides up out of view (uses `top`, not transform, so the fixed mobile drawer inside keeps working) */
+.nav.is-hidden { top: calc(-1 * (var(--nav-h) + env(safe-area-inset-top, 0px) + 6px)); }
+.nav.is-hidden:focus-within { top: 0; }
+/* Background lives on a pseudo-element: backdrop-filter on the header itself would
+   break the position:fixed mobile drawer inside it. */
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+}
+.nav.is-scrolled::before {
+  background: var(--nav-bg); border-bottom-color: var(--border);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+.nav-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; }
+.nav-logo {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--grad); color: #fff; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.02em;
+}
+
+.nav-links ul { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); }
+.nav-links a { position: relative; display: block; padding: 6px 2px; font-size: 1.05rem; font-weight: 500; color: var(--muted); transition: color 0.25s; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; border-radius: 2px;
+  background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+}
+.nav-links a:hover, .nav-links a.is-active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.is-active::after { transform: scaleX(1); }
+.nav-contact-mobile { display: none; }
+
+.nav-actions { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; }
+.nav-cta { padding: 11px 24px; font-size: 1rem; }
+.nav-toggle { display: none; }
+.nav-overlay { display: none; }
+
+@media (max-width: 1060px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-cta { display: none; }
+  .nav-contact-mobile { display: block; }
+
+  .nav-links {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 2;
+    width: min(320px, 86vw); padding: calc(var(--nav-h) + 12px) 24px 32px;
+    background: var(--bg-elev); border-left: 1px solid var(--border); box-shadow: var(--shadow);
+    transform: translateX(100%); visibility: hidden; overflow-y: auto;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+  }
+  .nav-links.is-open { transform: none; visibility: visible; transition: transform 0.35s ease; }
+  .nav-links ul { flex-direction: column; align-items: stretch; gap: 4px; }
+  .nav-links a { padding: 14px 14px; font-size: 1.25rem; border-radius: 10px; }
+  .nav-links a::after { display: none; }
+  .nav-links a:hover, .nav-links a.is-active { background: var(--accent-soft); }
+
+  .nav-overlay {
+    display: block; position: fixed; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.55);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
+}
+
+@media (max-width: 380px) { .nav-name { display: none; } }

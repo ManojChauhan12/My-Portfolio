@@ -1,0 +1,120 @@
+/* ── toolbar ── */
+.ptoolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin: -20px 0 20px; }
+.pfilters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter {
+  min-height: 42px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--border); background: transparent;
+  font-weight: 600; color: var(--muted); transition: all 0.25s;
+}
+.filter:hover { color: var(--text); border-color: var(--accent); }
+.filter.is-active { background: var(--grad); border-color: transparent; color: #fff; }
+
+.psearch {
+  position: relative; display: flex; align-items: center; flex: 0 1 320px; min-width: min(100%, 220px);
+  border: 1.5px solid var(--border); border-radius: 999px; background: var(--surface); padding: 0 16px; gap: 10px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.psearch:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.psearch svg { flex: none; color: var(--muted); }
+.psearch input { width: 100%; min-height: 42px; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+.psearch input::placeholder { color: var(--muted); opacity: 0.85; }
+.pcount { margin-bottom: 18px; font-size: 0.92rem; color: var(--muted); }
+
+/* ── compact grid: 3 → 2 → 1 columns ── */
+.pgrid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.pitem { animation: pop-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes pop-in { from { opacity: 0; transform: perspective(900px) translateY(28px) rotateX(-20deg) scale(0.95); } }
+
+.pcard { display: flex; flex-direction: column; gap: 10px; padding: 18px; overflow: clip; }
+.pcard::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad);
+  transform: scaleX(0.25); transform-origin: left; transition: transform 0.45s ease;
+}
+.pcard:hover::before, .pcard:has(.pcard-open:focus-visible)::before { transform: scaleX(1); }
+.pcard:has(.pcard-open:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.pcard-top { display: flex; align-items: center; gap: 10px; }
+.pcard-icon {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+}
+.pcard-cat { flex: 1; min-width: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.pcard-repo { position: relative; z-index: 2; width: 34px; height: 34px; }
+
+.pcard-title { font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+.pcard-open { all: unset; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard-open::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* whole card is the click target */
+.pcard-desc {
+  color: var(--muted); font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.pcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 2px; }
+.chips-sm {
+  flex: 1; min-width: 0; flex-wrap: nowrap; gap: 6px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+.chips-sm li { flex: none; padding: 2px 11px; font-size: 0.8rem; white-space: nowrap; }
+.chip-more { background: transparent !important; color: var(--muted); }
+.pcard-more { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); transition: transform 0.25s, background-color 0.25s, color 0.25s; }
+.pcard:hover .pcard-more { transform: translateX(3px); background: var(--accent); color: #fff; }
+
+/* ── show more / empty ── */
+.pmore { display: flex; justify-content: center; margin-top: 32px; }
+.pmore .btn { gap: 12px; }
+.pmore-n { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--grad); color: #fff; font-size: 0.85rem; }
+.pmore-left { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.pempty { display: grid; justify-items: center; gap: 14px; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
+
+/* ── details dialog ── */
+.pmodal {
+  padding: 0; margin: auto; border: 1px solid var(--border); border-radius: 24px;
+  background: var(--bg-elev); color: var(--text);
+  width: min(760px, calc(100% - 32px)); max-width: none; max-height: min(88vh, 820px); overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+}
+.pmodal[open] { animation: pm-in 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.08); }
+.pmodal::backdrop { background: rgba(10, 5, 22, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: pm-fade 0.3s ease; }
+@keyframes pm-in { from { opacity: 0; transform: translateY(30px) scale(0.95); } }
+@keyframes pm-fade { from { opacity: 0; } }
+
+.pm-inner { display: flex; flex-direction: column; max-height: min(88vh, 820px); }
+.pm-head {
+  display: flex; align-items: center; gap: 16px; padding: 22px 24px; color: #fff;
+  background: linear-gradient(120deg, #b45f00, #8f1fd0 60%, #5b12c4);
+}
+.pm-head > div { flex: 1; min-width: 0; }
+.pm-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.18); }
+.pm-cat { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.pm-head h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.pm-close { flex: none; color: #fff; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); }
+.pm-close:hover { background: rgba(255, 255, 255, 0.28); color: #fff; border-color: #fff; }
+
+.pm-body { display: grid; gap: 16px; padding: 24px; overflow-y: auto; overscroll-behavior: contain; }
+.pm-desc { color: var(--muted); font-size: 1.05rem; }
+.pm-sub { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
+.pm-foot { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px 24px 20px; border-top: 1px solid var(--border); }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.metric { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.metric dt { font-size: 0.8rem; color: var(--muted); font-weight: 500; line-height: 1.3; }
+.metric dd { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.project-note { margin-top: -6px; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.highlights { display: grid; gap: 8px; color: var(--muted); }
+.highlights li { display: flex; gap: 10px; align-items: flex-start; }
+.highlights svg { flex: none; margin-top: 4px; color: var(--accent); }
+
+/* bottom sheet on phones */
+@media (max-width: 640px) {
+  .pmodal { margin: auto 0 0; width: 100%; border-radius: 24px 24px 0 0; max-height: 92vh; max-height: 92dvh; border-bottom: 0; }
+  .pm-inner { max-height: 92vh; max-height: 92dvh; }
+  .pmodal[open] { animation-name: pm-sheet; }
+  .pm-head { padding: 18px; } .pm-body { padding: 18px; } .pm-foot { padding: 14px 18px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .pm-foot .btn { flex: 1; }
+  .ptoolbar { margin-top: -28px; }
+  .psearch { flex: 1 1 100%; }
+  .pfilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); width: calc(100% + var(--gutter) * 2); }
+  .pfilters::-webkit-scrollbar { display: none; }
+  .filter { flex: none; }
+}
+@keyframes pm-sheet { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .pmodal[open], .pmodal::backdrop { animation: none; } }

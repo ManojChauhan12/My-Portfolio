@@ -1,0 +1,84 @@
+.about-grid { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+
+.about-photo { display: grid; place-items: center; }
+
+/* ── Colourful animated profile frame ── */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.photo-frame {
+  --blob: 42% 58% 55% 45% / 52% 44% 56% 48%;
+  position: relative; isolation: isolate; width: min(100%, 380px); aspect-ratio: 1; margin: 14px;
+}
+.photo-halo, .photo-ring {
+  position: absolute; border-radius: var(--blob);
+  background: conic-gradient(from var(--spin), #ff3cac, #784ba0, #2b86c5, #00e5c3, #f9d423, #ff7a18, #ff3cac);
+  animation: spin 9s linear infinite, morph 12s ease-in-out infinite;
+}
+.photo-halo { inset: -22px; z-index: -2; filter: blur(30px); opacity: 0.6; }
+.photo-ring { inset: -7px; z-index: -1; }
+.photo-frame {
+  --rx: 0deg; --ry: 0deg;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.45s ease-out;
+}
+/* the cut-out portrait sits on a living colour backdrop */
+.photo-clip {
+  position: absolute; inset: 0; overflow: hidden; border-radius: var(--blob);
+  animation: morph 12s ease-in-out infinite; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+  background:
+    radial-gradient(circle at 20% 18%, #ff3cac 0%, transparent 55%),
+    radial-gradient(circle at 88% 82%, #00e5c3 0%, transparent 52%),
+    radial-gradient(circle at 85% 12%, #f9d423 0%, transparent 42%),
+    linear-gradient(135deg, #5b12c4, #2b86c5);
+  background-size: 150% 150%, 150% 150%, 150% 150%, 100% 100%;
+  animation: morph 12s ease-in-out infinite, backdrop 12s ease-in-out infinite alternate;
+}
+@keyframes backdrop {
+  from { background-position: 0% 0%, 100% 100%, 100% 0%, 0 0; }
+  to { background-position: 100% 100%, 0% 0%, 0% 100%, 0 0; }
+}
+.photo-clip img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
+  transform: scale(1.12); transform-origin: 50% 85%; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.6s ease;
+}
+.photo-shine {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.7) 50%, transparent 62%);
+  background-size: 250% 100%; background-position: 150% 0; animation: sweep 7s ease-in-out 1s infinite;
+}
+@keyframes sweep { 0% { background-position: 150% 0; } 45%, 100% { background-position: -80% 0; } }
+@media (hover: hover) { .photo-frame:hover .photo-clip img { transform: scale(1.17); } }
+/* floating colour orbs */
+.orb { position: absolute; border-radius: 50%; z-index: 2; animation: float 6s ease-in-out infinite; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+.orb-a { top: -3%; right: 8%; width: 14%; aspect-ratio: 1; background: radial-gradient(circle at 30% 30%, #ffe27a, #ff7a18); }
+.orb-b { bottom: 10%; left: -7%; width: 10%; aspect-ratio: 1; background: radial-gradient(circle at 30% 30%, #9ffcf0, #2b86c5); animation-delay: -2s; }
+.orb-c { bottom: -3%; right: 16%; width: 7%; aspect-ratio: 1; background: radial-gradient(circle at 30% 30%, #ffb3e6, #b415ff); animation-delay: -4s; }
+@keyframes spin { to { --spin: 360deg; } }
+@keyframes morph {
+  0%, 100% { border-radius: 42% 58% 55% 45% / 52% 44% 56% 48%; }
+  50% { border-radius: 58% 42% 46% 54% / 44% 56% 44% 56%; }
+}
+
+.about-copy { display: grid; gap: 18px; font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 500; }
+.about-copy p { color: var(--muted); }
+
+/* ── Full stack / AI-ML role cards ── */
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; margin-top: clamp(48px, 7vw, 80px); }
+.role-grid > .reveal { height: 100%; }
+.role-card { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 38px); }
+.role-card:hover { background: linear-gradient(45deg, rgba(185, 35, 225, 0.14), rgba(223, 137, 8, 0.1)); }
+.role-icon {
+  flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+}
+.role-card h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; padding-bottom: 0.1em; }
+.role-card > p { color: var(--muted); }
+.role-points { display: grid; gap: 8px; margin-top: auto; padding-top: 8px; font-weight: 500; }
+.role-points li { display: flex; align-items: center; gap: 10px; }
+.role-points svg { flex: none; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .photo-frame { width: min(70vw, 280px); }
+  .about-copy { text-align: center; }
+}
+@media (max-width: 360px) { .stat { padding: 18px 8px; } .stat span { font-size: 0.85rem; } }

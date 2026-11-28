@@ -1,0 +1,84 @@
+/* ═════════ 3D scene (pastel glass in light mode, neon wireframe in dark mode) ═════════ */
+.scene3d {
+  position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+  perspective: 1200px; perspective-origin: 50% 38%;
+}
+
+.scene3d-pointer {
+  --sx: 0deg; --sy: 0deg; position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(var(--sy)) rotateY(var(--sx)); transition: transform 0.6s ease-out;
+}
+.scene3d-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.s3d {
+  --px: calc(var(--s) * 1px); --zz: calc(var(--z) * 1px);
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: var(--px); height: var(--px);
+  transform-style: preserve-3d; will-change: transform; animation-delay: var(--d);
+}
+
+/* cube: six translucent glass faces */
+.s3d-cube { --h: calc(var(--s) * 0.5px); animation: s3d-cube var(--dur) linear infinite; animation-delay: var(--d); }
+.s3d-cube .f {
+  position: absolute; inset: 0; border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.55);
+}
+.s3d-cube .f0 { transform: translateZ(var(--h)); opacity: 0.62; }
+.s3d-cube .f1 { transform: rotateY(180deg) translateZ(var(--h)); opacity: 0.36; }
+.s3d-cube .f2 { transform: rotateY(90deg) translateZ(var(--h)); opacity: 0.52; }
+.s3d-cube .f3 { transform: rotateY(-90deg) translateZ(var(--h)); opacity: 0.44; }
+.s3d-cube .f4 { transform: rotateX(90deg) translateZ(var(--h)); opacity: 0.7; }
+.s3d-cube .f5 { transform: rotateX(-90deg) translateZ(var(--h)); opacity: 0.32; }
+@keyframes s3d-cube {
+  from { transform: translateZ(var(--zz)) rotateX(20deg) rotateY(0deg); }
+  to { transform: translateZ(var(--zz)) rotateX(380deg) rotateY(360deg); }
+}
+
+/* gyroscope: three rings spinning on different axes */
+.s3d-gyro { transform: translateZ(var(--zz)); animation: s3d-bob 11s ease-in-out infinite; animation-delay: var(--d); }
+.s3d-gyro .g { position: absolute; border-radius: 50%; border: 3px solid var(--c1); box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.6); }
+.s3d-gyro .g1 { inset: 0; animation: g-x 11s linear infinite; }
+.s3d-gyro .g2 { inset: 11%; border-color: var(--c2); animation: g-y 14s linear infinite; }
+.s3d-gyro .g3 { inset: 24%; border-color: var(--c1); animation: g-z 9s linear infinite; }
+@keyframes g-x { to { transform: rotateX(360deg); } }
+@keyframes g-y { to { transform: rotateY(360deg); } }
+@keyframes g-z { from { transform: rotateX(70deg) rotateZ(0deg); } to { transform: rotateX(70deg) rotateZ(360deg); } }
+
+/* glossy sphere: the ball is ::after, its glow/shadow is ::before (a gradient that fades out inside its own box) */
+.s3d-sphere { transform: translateZ(var(--zz)); animation: s3d-bob 10s ease-in-out infinite; animation-delay: var(--d); }
+.s3d-sphere::before { content: ""; position: absolute; inset: -70%; border-radius: 50%; z-index: -1; background: radial-gradient(ellipse at 50% 68%, rgba(110, 60, 200, 0.3) 0%, transparent 52%); }
+.s3d-sphere::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 7%, var(--c1) 38%, var(--c2) 100%); box-shadow: inset -8px -12px 22px rgba(80, 40, 160, 0.28);
+}
+/* tilted spinning ring */
+.s3d-ring { border-radius: 50%; border: 6px solid var(--c1); box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.7); animation: s3d-ring 16s linear infinite; animation-delay: var(--d); }
+@keyframes s3d-ring { from { transform: translateZ(var(--zz)) rotateX(68deg) rotateZ(0deg); } to { transform: translateZ(var(--zz)) rotateX(68deg) rotateZ(360deg); } }
+@keyframes s3d-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -26px; } }
+
+/* scene drifts and rotates a little as you scroll (Chromium / Safari 26+) */
+@keyframes world-scroll { from { transform: rotateX(-7deg) translateY(0); } to { transform: rotateX(7deg) translateY(-8vh); } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene3d-world { animation: world-scroll linear both; animation-timeline: scroll(root); }
+  }
+}
+
+/* keep body text readable on small screens: calmer, smaller scene */
+@media (max-width: 700px) {
+  .scene3d { opacity: 0.6; }
+  .s3d { --px: calc(var(--s) * 0.78px); }
+  .s3d:nth-child(even) { display: none; } /* half the objects on phones: lighter on older devices */
+}
+
+/* ── dark mode: neon wireframe look (uses the per-object --d1 / --d2 colours) ── */
+:root[data-theme="dark"] .scene3d { opacity: 0.8; }
+:root[data-theme="dark"] .s3d-cube .f {
+  border-color: var(--d1); opacity: 1;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--d1) 22%, transparent), color-mix(in srgb, var(--d2) 8%, transparent));
+  box-shadow: inset 0 0 26px color-mix(in srgb, var(--d1) 50%, transparent);
+}
+:root[data-theme="dark"] .s3d-gyro .g { border-color: var(--d1); box-shadow: inset 0 0 16px color-mix(in srgb, var(--d1) 55%, transparent); }
+:root[data-theme="dark"] .s3d-gyro .g2 { border-color: var(--d2); box-shadow: inset 0 0 16px color-mix(in srgb, var(--d2) 55%, transparent); }
+:root[data-theme="dark"] .s3d-sphere::before { background: radial-gradient(circle, color-mix(in srgb, var(--d1) 60%, transparent) 0%, color-mix(in srgb, var(--d2) 26%, transparent) 30%, transparent 58%); }
+:root[data-theme="dark"] .s3d-sphere::after { background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--d1) 32%, color-mix(in srgb, var(--d2) 55%, transparent) 68%, transparent 100%); box-shadow: none; }
+:root[data-theme="dark"] .s3d-ring { border-color: var(--d1); box-shadow: inset 0 0 20px color-mix(in srgb, var(--d1) 60%, transparent); }
