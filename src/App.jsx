@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
@@ -94,6 +95,7 @@ export default function App() {
       <Footer />
       <BackToTop />
       </div>
+      <SpeedInsights />
     </>
   );
 }
