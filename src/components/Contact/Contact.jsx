@@ -8,7 +8,7 @@ import { profile } from "../../data/site";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 // Set VITE_WEB3FORMS_KEY in a .env file to use your own key (see .env.example).
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "2a9fd55b-66d0-4795-b006-228c56fa1f1f";
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 const EMPTY = { name: "", email: "", message: "" };
 
